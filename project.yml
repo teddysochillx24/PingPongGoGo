@@ -1,0 +1,58 @@
+name: PingPongGoGo
+options:
+  bundleIdPrefix: com.teddysochillx24
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+  generateEmptyDirectories: true
+
+packages:
+  PingPongGoGoCore:
+    path: Packages/PingPongGoGoCore
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    SUPPORTS_MACCATALYST: NO
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_LANGUAGE: vi
+
+targets:
+  PingPongGoGo:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: App/Sources
+      - path: App/Resources
+    dependencies:
+      - package: PingPongGoGoCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.teddysochillx24.pingponggogo
+        PRODUCT_NAME: PingPongGoGo
+        INFOPLIST_FILE: App/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        CODE_SIGN_STYLE: Automatic
+        GENERATE_INFOPLIST_FILE: NO
+        ENABLE_USER_SCRIPT_SANDBOXING: YES
+    scheme:
+      testTargets:
+        - PingPongGoGoTests
+
+  PingPongGoGoTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: App/Tests
+    dependencies:
+      - target: PingPongGoGo
+      - package: PingPongGoGoCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.teddysochillx24.pingponggogo.tests
+        GENERATE_INFOPLIST_FILE: YES
