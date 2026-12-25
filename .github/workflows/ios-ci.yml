@@ -5,7 +5,17 @@ on:
     branches: [ main ]
   pull_request:
     branches: [ main ]
+  release:
+    types: [ published ]
   workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Optional existing release tag to attach IPA (e.g. v0.1.0)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
 
 jobs:
   core-and-ios-build:
@@ -75,3 +85,11 @@ jobs:
           name: PingPongGoGo-unsigned-ipa
           path: build/PingPongGoGo-unsigned.ipa
           retention-days: 14
+
+      - name: Attach IPA to GitHub Release
+        if: github.event_name == 'release' || (github.event_name == 'workflow_dispatch' && inputs.release_tag != '')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ github.event.release.tag_name || inputs.release_tag }}
+        run: |
+          gh release upload "$RELEASE_TAG" build/PingPongGoGo-unsigned.ipa --clobber
